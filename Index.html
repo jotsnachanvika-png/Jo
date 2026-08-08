@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Era Journal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Courier+Prime:wght@700&family=Playfair+Display:ital,wght@0,600;1,400&family=Space+Grotesk:wght@700&display=swap');
+    
+    .font-handwriting { font-family: 'Caveat', cursive; }
+    .font-typewriter { font-family: 'Courier Prime', monospace; }
+    .font-editorial { font-family: 'Playfair Display', serif; }
+    .font-y2k { font-family: 'Space Grotesk', sans-serif; }
+
+    .shape-polaroid { padding: 12px 12px 40px 12px; background: white; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); }
+    .shape-rounded { border-radius: 1.5rem; }
+    .shape-circle { border-radius: 9999px; aspect-ratio: 1/1; }
+    .shape-arch { border-radius: 150px 150px 0 0; }
+
+    .page-break { page-break-after: always; }
+  </style>
+</head>
+<body class="bg-neutral-900 text-neutral-100 font-sans min-h-screen p-6">
+
+  <div class="max-w-5xl mx-auto">
+    <!-- Header with Creator Credit -->
+    <header class="text-center my-6">
+      <h1 class="text-4xl font-black tracking-wider uppercase">Custom Magazine Studio</h1>
+      <p class="text-neutral-400 text-xs tracking-widest uppercase mt-1">Design Pages for Your Era Journal</p>
+      <p class="text-amber-400 text-xs font-mono font-bold mt-2 tracking-wide uppercase">
+        ⚡ Designed & Created by <span class="underline decoration-amber-500 underline-offset-4">JOTSNA</span>
+      </p>
+    </header>
+
+    <!-- Studio Controls -->
+    <div class="bg-neutral-800 p-6 rounded-xl border border-neutral-700 mb-10 shadow-xl">
+      <form id="memoryForm" class="space-y-6">
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-amber-400 mb-1">Page Background</label>
+            <select id="bgStyle" class="w-full p-2.5 bg-neutral-900 border border-neutral-700 text-white rounded">
+              <option value="bg-[#fcfaf7] text-[#332e2b]">📜 Vintage Newspaper</option>
+              <option value="bg-white text-black">🖤 Crisp Minimalist</option>
+              <option value="bg-[#ffe4e6] text-[#881337]">🌸 Y2K Soft Pink</option>
+              <option value="bg-[#171717] text-white">🌙 Dark Mode Editorial</option>
+              <option value="bg-[#fef9c3] text-[#713f12]">🍋 Retro Soft Yellow</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-amber-400 mb-1">Photo Frame Design</label>
+            <select id="photoShape" class="w-full p-2.5 bg-neutral-900 border border-neutral-700 text-white rounded">
+              <option value="shape-polaroid">📸 Classic Polaroid</option>
+              <option value="shape-rounded">✨ Rounded Modern</option>
+              <option value="shape-arch">🏛️ Aesthetic Arch</option>
+              <option value="shape-circle">⭕ Circular Cutout</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-amber-400 mb-1">Photo Border / Outline</label>
+            <select id="photoBorder" class="w-full p-2.5 bg-neutral-900 border border-neutral-700 text-white rounded">
+              <option value="border-0">No Border</option>
+              <option value="border-4 border-black">Thin Black Line</option>
+              <option value="border-4 border-white shadow-md">White Pop Border</option>
+              <option value="border-4 border-dashed border-neutral-400">Dashed Sketch Border</option>
+              <option value="border-8 border-[#fef08a]">Retro Yellow Frame</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-amber-400 mb-1">Photo Display Size</label>
+            <select id="photoSize" class="w-full p-2.5 bg-neutral-900 border border-neutral-700 text-white rounded">
+              <option value="h-64">Medium (Standard)</option>
+              <option value="h-48">Small (Compact Layout)</option>
+              <option value="h-80">Large (Full Feature)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-amber-400 mb-1">Typography Style</label>
+            <select id="fontStyle" class="w-full p-2.5 bg-neutral-900 border border-neutral-700 text-white rounded">
+              <option value="font-handwriting text-xl">✍️ Handwritten Notes</option>
+              <option value="font-typewriter text-sm">⌨️ Typewriter Monospace</option>
+              <option value="font-editorial text-base">📖 Vintage Editorial</option>
+              <option value="font-y2k text-sm">⚡ Y2K Bold Sans</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-amber-400 mb-1">Pinterest / Meme Sticker</label>
+            <select id="stickerChoice" class="w-full p-2.5 bg-neutral-900 border border-neutral-700 text-white rounded">
+              <option value="">None</option>
+              <option value="✨ NOSTALGIA">✨ NOSTALGIA Stamp</option>
+              <option value="🎀 BEST ERA">🎀 BEST ERA Badge</option>
+              <option value="📼 core memory">📼 core memory</option>
+              <option value="🔥 REAL UNFILTERED">🔥 REAL UNFILTERED</option>
+              <option value="🧸 main character energy">🧸 main character energy</option>
+              <option value="💀 lol literally me">💀 lol literally me</option>
+              <option value="📸 [CONFIDENTIAL]">📸 [CONFIDENTIAL]</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-neutral-400 mb-1">Date</label>
+            <input type="date" id="memoryDate" required class="w-full p-2 bg-neutral-900 border border-neutral-700 text-white rounded" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-neutral-400 mb-1">Day / Context</label>
+            <input type="text" id="memoryDay" placeholder="e.g. Saturday Night / College Canteen" required class="w-full p-2 bg-neutral-900 border border-neutral-700 text-white rounded" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-neutral-400 mb-1">Upload Photo</label>
+          <input type="file" id="memoryPhoto" accept="image/*" required class="w-full p-2 bg-neutral-900 border border-neutral-700 text-neutral-300 rounded" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-neutral-400 mb-1">Description / Story</label>
+          <textarea id="memoryDesc" rows="3" placeholder="Write a short memory..." required class="w-full p-2 bg-neutral-900 border border-neutral-700 text-white rounded"></textarea>
+        </div>
+
+        <button type="submit" class="w-full bg-amber-500 text-black font-bold py-3 rounded uppercase text-xs tracking-widest hover:bg-amber-400 transition">
+          Render & Add Page
+        </button>
+      </form>
+    </div>
+
+    <!-- Actions -->
+    <div class="flex justify-between items-center mb-6">
+      <h2 class="text-xl font-bold">Compiled Magazine Pages</h2>
+      <button id="downloadPdf" class="bg-white text-black px-5 py-2.5 rounded text-xs font-bold uppercase tracking-widest hover:bg-neutral-200 transition">
+        💾 Export Full Magazine (PDF)
+      </button>
+    </div>
+
+    <div id="magazineContainer" class="space-y-8"></div>
+  </div>
+
+  <script>
+    const form = document.getElementById('memoryForm');
+    const container = document.getElementById('magazineContainer');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const bgStyle = document.getElementById('bgStyle').value;
+      const photoShape = document.getElementById('photoShape').value;
+      const photoBorder = document.getElementById('photoBorder').value;
+      const photoSize = document.getElementById('photoSize').value;
+      const fontStyle = document.getElementById('fontStyle').value;
+      const stickerChoice = document.getElementById('stickerChoice').value;
+
+      const dateVal = document.getElementById('memoryDate').value;
+      const dayVal = document.getElementById('memoryDay').value;
+      const descVal = document.getElementById('memoryDesc').value;
+      const photoInput = document.getElementById('memoryPhoto');
+
+      if (photoInput.files && photoInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(event) {
+          const page = document.createElement('div');
+          
+          page.className = `magazine-page ${bgStyle} p-8 shadow-md page-break max-w-[500px] mx-auto min-h-[650px] flex flex-col justify-between relative overflow-hidden rounded-sm`;
+          
+          const stickerHtml = stickerChoice 
+            ? `<div class="absolute top-4 right-4 bg-black text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider shadow-lg transform rotate-6 border border-white/20">${stickerChoice}</div>`
+            : '';
+
+          page.innerHTML = `
+            ${stickerHtml}
+            <div>
+              <div class="border-b border-current/20 pb-2 mb-6 flex justify-between items-baseline">
+                <span class="text-xs font-bold tracking-widest uppercase opacity-70">Your Era Journal</span>
+                <span class="text-xs font-bold italic opacity-80">${dateVal} — ${dayVal}</span>
+              </div>
+              
+              <div class="w-full flex justify-center mb-6">
+                <div class="${photoShape} ${photoBorder} ${photoSize} w-full overflow-hidden flex items-center justify-center">
+                  <img src="${event.target.result}" class="w-full h-full object-cover" />
+                </div>
+              </div>
+
+              <p class="${fontStyle} leading-relaxed whitespace-pre-line opacity-90">${descVal}</p>
+            </div>
+
+            <div class="pt-4 border-t border-current/10 flex justify-between text-[9px] tracking-widest uppercase opacity-50">
+              <span>✦ Magazine Issue • Page ${container.children.length + 1} ✦</span>
+              <span>Created by JOTSNA</span>
+            </div>
+          `;
+
+          container.appendChild(page);
+          form.reset();
+        };
+        reader.readAsDataURL(photoInput.files[0]);
+      }
+    });
+
+    document.getElementById('downloadPdf').addEventListener('click', () => {
+      const element = document.getElementById('magazineContainer');
+      if (element.children.length === 0) return alert("Please add at least one page first!");
+      html2pdf().set({
+        margin: 0.5,
+        filename: 'Your_Era_Journal_Magazine.pdf',
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2 },
+        jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
+      }).from(element).save();
+    });
+  </script>
+</body>
+        </html>
+                
